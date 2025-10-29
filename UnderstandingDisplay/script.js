@@ -1,19 +1,23 @@
-const timerDisplay = document.getElementById("timer");
-const displayButton = document.getElementById("displayTimer");
-let hideTimer = true
+const allTimersDisplays = document.querySelectorAll('h1[id^="timer"]');
+const allButtons = document.querySelectorAll('button[id^="displayTimer"]');
 
-function showTimer() {
-    if (hideTimer){
-        timerDisplay.style.display = "block";
-        hideTimer = false;
-        displayButton.textContent = "Hide Timer "
+function showOnly(targetElementId) {
+    // Looping
+    allTimersDisplays.forEach(timer => {
+        timer.style.display = "none";
+    });
+
+    // Find the specific timer and display it
+    const targetTimer = document.getElementById(targetElementId);
+    if (targetTimer) {
+        targetTimer.style.display = "block";
     }
+}  
 
-    else {
-        timerDisplay.style.display = "none";
-        hideTimer = true
-        displayButton.textContent = "Display Timer"
-    }
-}
+allButtons.forEach(button => {
+    button.addEventListener("click", (event) => {
+        const targetId = event.currentTarget.dataset.targetId;
 
-displayButton.addEventListener("click", showTimer);
+        showOnly(targetId);
+    })
+})

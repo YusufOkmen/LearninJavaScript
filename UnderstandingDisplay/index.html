@@ -6,18 +6,23 @@
     <title>Display Timer</title>
 
     <style>
-        #timer
+        #timer2, #timer3
         {
             display: none;
         }
+
     </style>
 
 </head>
 <body>
 
     <h1 id="timer">15.00</h1>
+    <h1 id="timer2">20.00</h1>
+    <h1 id="timer3">25.00</h1>
 
-    <button id="displayTimer">Display Timer</button>
+    <button id="displayTimer" data-target-id="timer">Display Timer</button>
+    <button id="displayTimer2" data-target-id="timer2">Display Timer 2</button>
+    <button id="displayTimer3" data-target-id="timer3">Dispaly Timer 3</button>
 
     <script src="script.js"></script>
 </body>
